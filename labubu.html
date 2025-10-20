@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Лабубу 🎲</title>
+<style>
+  body { text-align: center; font-family: 'Comic Sans MS', sans-serif; background-color: #fff8e7; }
+  h1 { color: #ff4081; }
+  img { width: 250px; height: auto; margin-top: 20px; border-radius: 15px; box-shadow: 0 0 10px #ff80ab; }
+  button {
+    padding: 12px 25px;
+    font-size: 18px;
+    background-color: #ff80ab;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    margin-top: 20px;
+  }
+  button:hover { background-color: #f06292; }
+</style>
+</head>
+<body>
+<h1>🎲 Гра «Лабубу»</h1>
+<img id="image" src="" alt="Твоя Лабубу з’явиться тут" />
+<br>
+<button onclick="showRandomImage()">Показати Лабубу</button>
+<p id="message"></p>
+
+<script>
+  const images = [
+    "labubu1.jpg", "labubu2.jpg", "labubu3.jpg"
+    // ... додай сюди всі 50 картинок
+  ];
+
+  let remaining = [...images];
+
+  function showRandomImage() {
+    if (remaining.length === 0) {
+      document.getElementById("message").textContent = "🎉 Усі Лабубу знайдені!";
+      document.getElementById("image").src = "";
+      return;
+    }
+
+    const randomIndex = Math.floor(Math.random() * remaining.length);
+    const chosen = remaining.splice(randomIndex, 1)[0];
+    document.getElementById("image").src = chosen;
+    document.getElementById("message").textContent = `Залишилось Лабубу: ${remaining.length}`;
+  }
+</script>
+</body>
+</html>
